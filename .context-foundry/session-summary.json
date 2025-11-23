@@ -1,0 +1,86 @@
+{
+  "build_start": "2025-11-23T17:25:56.346890",
+  "context_metrics": {
+    "max_context_window": 200000,
+    "model": "claude-sonnet-4",
+    "by_phase": {
+      "phase_scout": {
+        "tokens_used": 2968,
+        "percentage": 1.48,
+        "zone": "smart",
+        "budget_allocated": 14000,
+        "over_budget": false,
+        "duration_seconds": 531.45,
+        "exit_code": 0,
+        "timestamp": "2025-11-23T17:25:56.346913"
+      },
+      "phase_architect": {
+        "tokens_used": 12100,
+        "percentage": 6.05,
+        "zone": "smart",
+        "budget_allocated": 14000,
+        "over_budget": false,
+        "duration_seconds": 249.05,
+        "exit_code": 0,
+        "timestamp": "2025-11-23T17:31:00.223709"
+      },
+      "phase_builder": {
+        "tokens_used": 9513,
+        "percentage": 4.76,
+        "zone": "smart",
+        "budget_allocated": 40000,
+        "over_budget": false,
+        "duration_seconds": 562.58,
+        "exit_code": 0,
+        "timestamp": "2025-11-23T17:41:41.561621"
+      },
+      "phase_screenshot": {
+        "tokens_used": 384,
+        "percentage": 0.19,
+        "zone": "smart",
+        "budget_allocated": 3000,
+        "over_budget": false,
+        "duration_seconds": 183.59,
+        "exit_code": 0,
+        "timestamp": "2025-11-23T17:44:57.953469"
+      },
+      "phase_documentation": {
+        "tokens_used": 1078,
+        "percentage": 0.54,
+        "zone": "smart",
+        "budget_allocated": 10000,
+        "over_budget": false,
+        "duration_seconds": 254.4,
+        "exit_code": 0,
+        "timestamp": "2025-11-23T17:49:18.971942"
+      }
+    }
+  },
+  "phases": {
+    "phase_scout": {
+      "status": "completed",
+      "duration_seconds": 531.45,
+      "timestamp": "2025-11-23T17:25:56.346917"
+    },
+    "phase_architect": {
+      "status": "completed",
+      "duration_seconds": 249.05,
+      "timestamp": "2025-11-23T17:31:00.223714"
+    },
+    "phase_builder": {
+      "status": "completed",
+      "duration_seconds": 562.58,
+      "timestamp": "2025-11-23T17:41:41.561628"
+    },
+    "phase_screenshot": {
+      "status": "completed",
+      "duration_seconds": 183.59,
+      "timestamp": "2025-11-23T17:44:57.953476"
+    },
+    "phase_documentation": {
+      "status": "completed",
+      "duration_seconds": 254.4,
+      "timestamp": "2025-11-23T17:49:18.971948"
+    }
+  }
+}

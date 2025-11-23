@@ -1,0 +1,313 @@
+{
+  "system_overview": "Cockroach Weather is a resilient, always-on weather application built as a frontend-only SPA. The app provides comprehensive weather data (hourly forecasts, 5-day forecasts, air quality) with a focus on resilience - working offline like a cockroach survives harsh conditions. The architecture leverages OpenWeatherMap's CORS-enabled One Call API 3.0 for direct client-side calls, multi-layer caching to minimize API usage, and progressive enhancement for offline functionality. Core Philosophy: Never show empty states. Always display cached data. Feel instant and reliable even when offline.",
+  "file_structure": [
+    {
+      "path": ".env.example",
+      "purpose": "API key template (never commit .env)",
+      "dependencies": []
+    },
+    {
+      "path": "package.json",
+      "purpose": "Dependencies and scripts",
+      "dependencies": []
+    },
+    {
+      "path": "index.html",
+      "purpose": "Entry HTML (Vite requires in ROOT)",
+      "dependencies": []
+    },
+    {
+      "path": "public/manifest.json",
+      "purpose": "PWA manifest",
+      "dependencies": []
+    },
+    {
+      "path": "public/sw.js",
+      "purpose": "Service Worker for offline support",
+      "dependencies": []
+    },
+    {
+      "path": "src/main.tsx",
+      "purpose": "React entry point",
+      "dependencies": []
+    },
+    {
+      "path": "src/App.tsx",
+      "purpose": "Root component, routing",
+      "dependencies": []
+    },
+    {
+      "path": "src/services/api/openweather.ts",
+      "purpose": "API client with request deduplication",
+      "dependencies": [
+        "cache-manager",
+        "environment variables"
+      ]
+    },
+    {
+      "path": "src/services/api/geocoding.ts",
+      "purpose": "Convert city names to coordinates",
+      "dependencies": []
+    },
+    {
+      "path": "src/services/cache/cache-manager.ts",
+      "purpose": "Unified cache interface",
+      "dependencies": []
+    },
+    {
+      "path": "src/services/cache/memory-cache.ts",
+      "purpose": "In-memory cache with TTL",
+      "dependencies": []
+    },
+    {
+      "path": "src/services/cache/local-storage.ts",
+      "purpose": "Persistent cache layer",
+      "dependencies": []
+    },
+    {
+      "path": "src/stores/weather-store.ts",
+      "purpose": "Weather data state management",
+      "dependencies": [
+        "Zustand"
+      ]
+    },
+    {
+      "path": "src/stores/settings-store.ts",
+      "purpose": "User preferences (units, theme)",
+      "dependencies": [
+        "Zustand"
+      ]
+    },
+    {
+      "path": "src/stores/search-store.ts",
+      "purpose": "Search history and favorites",
+      "dependencies": [
+        "Zustand"
+      ]
+    },
+    {
+      "path": "src/components/weather/CurrentWeather.tsx",
+      "purpose": "Current conditions display",
+      "dependencies": [
+        "Zustand stores",
+        "shadcn/ui"
+      ]
+    },
+    {
+      "path": "src/components/weather/HourlyForecast.tsx",
+      "purpose": "48-hour chart using Recharts",
+      "dependencies": [
+        "Recharts",
+        "Zustand stores"
+      ]
+    },
+    {
+      "path": "src/components/weather/DailyForecast.tsx",
+      "purpose": "5-day forecast cards",
+      "dependencies": [
+        "Zustand stores",
+        "shadcn/ui"
+      ]
+    },
+    {
+      "path": "src/components/weather/AirQuality.tsx",
+      "purpose": "AQI with color indicators",
+      "dependencies": [
+        "Zustand stores",
+        "shadcn/ui"
+      ]
+    },
+    {
+      "path": "src/utils/conversions.ts",
+      "purpose": "Unit conversion functions (C/F, mph/kmh, hPa/inHg)",
+      "dependencies": []
+    }
+  ],
+  "modules": [
+    {
+      "name": "API Service Layer",
+      "responsibility": "Fetch weather data from OpenWeatherMap API, implement request deduplication to prevent duplicate calls, handle API errors with exponential backoff, provide type-safe API responses",
+      "interfaces": [
+        "fetchWeather(lat: number, lon: number): Promise<WeatherData>"
+      ],
+      "dependencies": [
+        "cache-manager",
+        "environment variables for API key"
+      ]
+    },
+    {
+      "name": "Cache Manager",
+      "responsibility": "Multi-layer caching (memory \u2192 localStorage \u2192 Service Worker), 10-minute TTL on all cached data, automatic cache invalidation on stale data, offline-first data retrieval",
+      "interfaces": [
+        "get<T>(key: string): Promise<T | null>",
+        "set<T>(key: string, data: T): void"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Zustand Stores",
+      "responsibility": "Global state management for weather data, settings, search history. Persist user preferences to localStorage. Trigger UI updates on state changes",
+      "interfaces": [
+        "useWeatherStore",
+        "useSettingsStore",
+        "useSearchStore"
+      ],
+      "dependencies": [
+        "Zustand library"
+      ]
+    },
+    {
+      "name": "Weather Components",
+      "responsibility": "Display weather data in user-friendly format, handle loading states and errors gracefully, optimize chart rendering with React.memo()",
+      "interfaces": [
+        "CurrentWeather",
+        "HourlyForecast",
+        "DailyForecast",
+        "AirQuality"
+      ],
+      "dependencies": [
+        "Zustand stores",
+        "Recharts",
+        "shadcn/ui"
+      ]
+    },
+    {
+      "name": "Unit Conversion Utilities",
+      "responsibility": "Convert temperature (Celsius \u2194 Fahrenheit), convert wind speed (m/s \u2194 mph \u2194 km/h), convert pressure (hPa \u2194 inHg), round values appropriately for display",
+      "interfaces": [
+        "convertTemperature",
+        "convertWindSpeed",
+        "convertPressure"
+      ],
+      "dependencies": []
+    },
+    {
+      "name": "Service Worker",
+      "responsibility": "Cache weather data for offline access, serve cached data when network unavailable, background sync for updating stale data, PWA installation prompt",
+      "interfaces": [],
+      "dependencies": []
+    }
+  ],
+  "applied_patterns": [
+    {
+      "pattern_id": "always-validate-api-key",
+      "pattern_name": "API Key Validation",
+      "reason": "Validate OpenWeatherMap API key format (32 chars alphanumeric) on app initialization to avoid blank page issues and failed API calls"
+    },
+    {
+      "pattern_id": "validate-framework-specific-pr",
+      "pattern_name": "Vite Project Structure Validation",
+      "reason": "Ensure index.html is in ROOT directory, script tag uses correct path, static assets in public/ to prevent 404 errors and blank pages"
+    },
+    {
+      "pattern_id": "test-vs-production-gap",
+      "pattern_name": "E2E Testing Required",
+      "reason": "E2E tests for all critical user flows to catch browser integration issues, CORS errors, UI interaction bugs that unit tests miss"
+    },
+    {
+      "pattern_id": "unit-tests-miss-browser-issues",
+      "pattern_name": "Browser Integration Testing",
+      "reason": "Add smoke tests and integration tests with Playwright to detect module loading issues, CORS problems, runtime browser errors"
+    }
+  ],
+  "preventive_measures": [
+    "Validate OpenWeatherMap API key format on app startup (32 alphanumeric chars)",
+    "Test API call with key before allowing user interactions",
+    "Multi-layer caching with 10-minute TTL to reduce API calls by 90%",
+    "Request deduplication to prevent duplicate API calls for same location",
+    "Service Worker caches weather data for last searched locations",
+    "Always display cached data if API fails (never show empty state)",
+    "Use React.memo() for HourlyForecast component for performance",
+    "Lazy load chart component with React.lazy() and Suspense",
+    "Environment variable in Vite for API key (never commit to Git)",
+    "E2E tests for ALL critical user flows in real browser",
+    "Manual verification checklist before marking production-ready"
+  ],
+  "implementation_steps": [
+    "Initialize Vite + React + TypeScript project with npm create vite",
+    "Configure TypeScript strict mode, ESLint, Prettier",
+    "Install dependencies: zustand, recharts, tailwindcss, vitest, playwright, msw",
+    "Setup environment variables with .env.example and .gitignore",
+    "Create base file structure with barrel exports",
+    "Configure Tailwind CSS and shadcn/ui",
+    "Build OpenWeatherMap API client with error handling and request deduplication",
+    "Implement multi-layer caching (memory, localStorage, Service Worker)",
+    "Create Zustand stores for weather, settings, and search",
+    "Add unit conversion utilities with 100% test coverage",
+    "Build layout components (Header, Footer)",
+    "Build weather display components (CurrentWeather, WeatherDetails, WeatherIcon)",
+    "Implement search functionality with debounced input and geocoding",
+    "Add unit toggle controls with localStorage persistence",
+    "Build hourly forecast chart with Recharts (memoized, lazy loaded)",
+    "Build 5-day forecast with expandable cards",
+    "Add air quality display with EPA color coding",
+    "Implement geolocation with graceful permission handling",
+    "Create Service Worker for offline support",
+    "Add PWA manifest with app icons",
+    "Implement dark mode with system preference and manual toggle",
+    "Write unit tests for conversion utilities, cache manager, API client",
+    "Write component tests for SearchBar, UnitToggle, weather components",
+    "Write E2E tests for search, unit conversion, offline mode, geolocation flows",
+    "Perform performance optimization (bundle analysis, Lighthouse audit)",
+    "Deploy to Vercel/Netlify with environment variables",
+    "Setup CI/CD with GitHub Actions, Lighthouse CI",
+    "Run E2E tests against production URL and verify on mobile devices"
+  ],
+  "test_plan": {
+    "unit_tests": [
+      "Test all temperature, wind speed, pressure conversions",
+      "Test cache manager TTL checking, cache hit/miss logic, multi-layer retrieval",
+      "Test API client request deduplication, error handling, response parsing",
+      "Test date/time formatters and number rounding",
+      "Test input validators for city names and coordinates"
+    ],
+    "integration_tests": [
+      "Test SearchBar input handling, debounce, search submission",
+      "Test UnitToggle state changes and localStorage persistence",
+      "Test CurrentWeather data display, loading states, error states",
+      "Test API integration with mocked OpenWeatherMap responses",
+      "Test error scenarios: 401 Unauthorized, 429 Rate Limit, 500 Server Error",
+      "Test cache behavior after API call",
+      "Test request deduplication with multiple components"
+    ],
+    "e2e_tests": [
+      "Search by city name \u2192 selects from autocomplete \u2192 weather displays",
+      "Search by zip code \u2192 weather displays",
+      "Invalid input \u2192 shows error message",
+      "Toggle C/F \u2192 temperature values update",
+      "Toggle mph/kmh \u2192 wind speed values update",
+      "Preferences persist after page reload",
+      "Offline mode: cached weather displays with last updated timestamp",
+      "Geolocation: permission prompt, granted \u2192 weather displays, denied \u2192 fallback to search",
+      "Save location to favorites \u2192 appears in list \u2192 click favorite \u2192 instant display"
+    ],
+    "test_framework": "Vitest for unit tests, React Testing Library for component tests, Playwright for E2E tests, MSW for API mocking",
+    "success_criteria": [
+      "Unit test coverage >90% for logic/utilities",
+      "Component test coverage >80%",
+      "E2E test coverage 100% of critical flows",
+      "All tests pass in Chromium, Firefox, Safari",
+      "No console errors during test runs",
+      "All manual verification checklist items passed"
+    ]
+  },
+  "success_criteria": [
+    "Initial load <3 seconds (Lighthouse)",
+    "Time to Interactive <5 seconds",
+    "Bundle size <200KB gzipped",
+    "API efficiency <2 calls per user per day",
+    "99.9% uptime",
+    "Zero empty state errors (always display cached data)",
+    "Offline functionality for last searched location",
+    "Unit toggle response time <100ms",
+    "Search results instant from cache, <2s from API",
+    "Lighthouse Accessibility score >95",
+    "Lighthouse Performance score >90",
+    "All E2E tests pass in real browsers",
+    "Manual verification checklist 100% completed",
+    "TypeScript strict mode enabled",
+    "Zero ESLint errors",
+    "Zero console errors in production",
+    "API key validated before first use"
+  ]
+}

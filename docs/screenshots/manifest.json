@@ -1,0 +1,39 @@
+{
+  "generated": "2025-11-23T23:43:50.662Z",
+  "baseURL": "http://localhost:3000",
+  "projectType": "web-app",
+  "screenshots": [
+    {
+      "filename": "hero.png",
+      "path": "docs/screenshots/hero.png",
+      "type": "hero",
+      "description": "Main application view with weather dashboard"
+    },
+    {
+      "filename": "feature-01-header.png",
+      "path": "docs/screenshots/feature-01-header.png",
+      "type": "feature",
+      "description": "Application header with branding and controls"
+    },
+    {
+      "filename": "feature-02-search.png",
+      "path": "docs/screenshots/feature-02-search.png",
+      "type": "feature",
+      "description": "Location search functionality"
+    },
+    {
+      "filename": "mobile-hero.png",
+      "path": "docs/screenshots/mobile-hero.png",
+      "type": "mobile",
+      "description": "Mobile responsive view"
+    },
+    {
+      "filename": "tablet-hero.png",
+      "path": "docs/screenshots/tablet-hero.png",
+      "type": "tablet",
+      "description": "Tablet responsive view"
+    }
+  ],
+  "total": 5,
+  "failed": 0
+}

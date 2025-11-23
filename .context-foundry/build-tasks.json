@@ -1,0 +1,112 @@
+{
+  "parallel_mode": false,
+  "total_tasks": 8,
+  "total_estimated_sequential": 25,
+  "tasks": [
+    {
+      "task_id": "task-1",
+      "name": "Project Setup",
+      "description": "Initialize project with package.json, tsconfig, vite config",
+      "working_directory": ".",
+      "files": ["package.json", "tsconfig.json", "vite.config.ts", ".env.example", ".gitignore", "index.html"],
+      "dependencies": [],
+      "build_commands": [
+        "# Project initialization files"
+      ]
+    },
+    {
+      "task_id": "task-2",
+      "name": "Configuration Files",
+      "description": "Setup Tailwind, PWA manifest, service worker",
+      "working_directory": ".",
+      "files": ["tailwind.config.js", "postcss.config.js", "public/manifest.json", "public/sw.js"],
+      "dependencies": ["task-1"],
+      "build_commands": [
+        "mkdir -p public"
+      ]
+    },
+    {
+      "task_id": "task-3",
+      "name": "Cache Layer",
+      "description": "Implement multi-layer caching system",
+      "working_directory": ".",
+      "files": ["src/services/cache/cache-manager.ts", "src/services/cache/memory-cache.ts", "src/services/cache/local-storage.ts"],
+      "dependencies": ["task-1"],
+      "build_commands": [
+        "mkdir -p src/services/cache"
+      ]
+    },
+    {
+      "task_id": "task-4",
+      "name": "API Services",
+      "description": "OpenWeatherMap API client and geocoding",
+      "working_directory": ".",
+      "files": ["src/services/api/openweather.ts", "src/services/api/geocoding.ts"],
+      "dependencies": ["task-3"],
+      "build_commands": [
+        "mkdir -p src/services/api"
+      ]
+    },
+    {
+      "task_id": "task-5",
+      "name": "State Management",
+      "description": "Zustand stores for weather, settings, search",
+      "working_directory": ".",
+      "files": ["src/stores/weather-store.ts", "src/stores/settings-store.ts", "src/stores/search-store.ts"],
+      "dependencies": ["task-4"],
+      "build_commands": [
+        "mkdir -p src/stores"
+      ]
+    },
+    {
+      "task_id": "task-6",
+      "name": "Utilities",
+      "description": "Unit conversion and helper functions",
+      "working_directory": ".",
+      "files": ["src/utils/conversions.ts", "src/utils/date-formatters.ts", "src/utils/validators.ts"],
+      "dependencies": [],
+      "build_commands": [
+        "mkdir -p src/utils"
+      ]
+    },
+    {
+      "task_id": "task-7",
+      "name": "Weather Components",
+      "description": "Build all weather display components",
+      "working_directory": ".",
+      "files": [
+        "src/components/weather/CurrentWeather.tsx",
+        "src/components/weather/HourlyForecast.tsx",
+        "src/components/weather/DailyForecast.tsx",
+        "src/components/weather/AirQuality.tsx",
+        "src/components/weather/WeatherIcon.tsx",
+        "src/components/weather/WeatherDetails.tsx"
+      ],
+      "dependencies": ["task-5", "task-6"],
+      "build_commands": [
+        "mkdir -p src/components/weather"
+      ]
+    },
+    {
+      "task_id": "task-8",
+      "name": "App Components",
+      "description": "Main app, layout, and entry point",
+      "working_directory": ".",
+      "files": [
+        "src/components/layout/Header.tsx",
+        "src/components/layout/Footer.tsx",
+        "src/components/search/SearchBar.tsx",
+        "src/components/controls/UnitToggle.tsx",
+        "src/App.tsx",
+        "src/main.tsx",
+        "src/index.css"
+      ],
+      "dependencies": ["task-7"],
+      "build_commands": [
+        "mkdir -p src/components/layout",
+        "mkdir -p src/components/search",
+        "mkdir -p src/components/controls"
+      ]
+    }
+  ]
+}

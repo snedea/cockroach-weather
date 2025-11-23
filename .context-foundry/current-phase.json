@@ -1,0 +1,25 @@
+{
+  "sessionId": "cockroach-weather",
+  "currentPhase": "Deploy",
+  "status": "analyzing",
+  "progressDetail": "Starting Deploy phase",
+  "testIteration": 0,
+  "phaseStartTime": "2025-11-23T23:49:26Z",
+  "phaseEndTime": null,
+  "phaseDuration": null,
+  "phaseCompletionPercentage": 0,
+  "phaseLogs": [
+    {
+      "timestamp": "2023-10-01T12:00:00Z",
+      "message": "Deploy phase initiated."
+    },
+    {
+      "timestamp": "2023-10-01T12:00:05Z",
+      "message": "Analyzing deployment requirements."
+    }
+  ],
+  "session_id": "cockroach-weather",
+  "phase": "Deploy",
+  "progress_detail": "Starting Deploy phase",
+  "test_iteration": 0
+}
